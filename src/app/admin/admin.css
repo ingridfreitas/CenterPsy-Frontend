@@ -1,0 +1,233 @@
+.admin-wrapper {
+  min-height: 75vh;
+  padding: 3rem 1.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: var(--bg-page, #f8f6f2);
+  color: var(--text-primary, #1f2937);
+}
+
+.login-card,
+.dashboard-card {
+  width: 100%;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-color, rgba(31, 41, 55, 0.1));
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.login-card {
+  max-width: 430px;
+  margin-top: 2rem;
+}
+
+.dashboard-card {
+  max-width: 980px;
+}
+
+.admin-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--badge-bg, rgba(30, 58, 95, 0.1));
+  color: var(--primary-color, #1e3a5f);
+  margin-bottom: 0.6rem;
+}
+
+.admin-header h1,
+.dashboard-topbar h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.65rem;
+  color: var(--heading-color, #111827);
+}
+
+.admin-header p,
+.dashboard-topbar p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.admin-form {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary, #1f2937);
+}
+
+.field-group input,
+.search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--input-border, #d1d5db);
+  background: var(--input-bg, #ffffff);
+  color: var(--text-primary, #1f2937);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-group input:focus,
+.search-input:focus {
+  border-color: var(--primary-color, #1e3a5f);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+}
+
+.dashboard-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color, rgba(31, 41, 55, 0.08));
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.toolbar {
+  margin: 1.25rem 0;
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.contact-card {
+  border: 1px solid var(--border-color, rgba(31, 41, 55, 0.1));
+  border-radius: 12px;
+  padding: 1.15rem;
+  background: var(--card-bg, #fcfbfa);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.contact-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.contact-card-header h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  color: var(--heading-color, #111827);
+}
+
+.contact-meta,
+.contact-date {
+  font-size: 0.8rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.contact-message {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-primary, #374151);
+  white-space: pre-line;
+}
+
+.contact-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-color, rgba(31, 41, 55, 0.06));
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-outline,
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--primary-color, #1e3a5f);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: var(--secondary-bg, #e5e7eb);
+  color: var(--text-primary, #1f2937);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary, #1f2937);
+  border: 1px solid var(--input-border, #d1d5db);
+}
+
+.btn-whatsapp {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-outline:hover,
+.btn-whatsapp:hover {
+  opacity: 0.92;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.feedback-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: #dc2626;
+}
+
+.empty-state,
+.no-phone {
+  font-size: 0.875rem;
+  color: var(--text-muted, #6b7280);
+}

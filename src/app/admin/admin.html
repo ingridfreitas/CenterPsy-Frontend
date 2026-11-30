@@ -1,0 +1,126 @@
+<section class="admin-wrapper">
+  @if (!autenticado) {
+    <div class="login-card">
+      <div class="admin-header">
+        <span class="admin-badge">Área restrita</span>
+        <h1>Painel Administrativo</h1>
+        <p>Entre com suas credenciais para visualizar as tentativas de contato.</p>
+      </div>
+
+      <form class="admin-form" (ngSubmit)="fazerLogin()">
+        <div class="field-group">
+          <label for="admin-email">E-mail</label>
+          <input
+            id="admin-email"
+            name="adminEmail"
+            type="email"
+            [(ngModel)]="credenciais.email"
+            placeholder="admin@centerpsy.com.br"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="admin-senha">Senha</label>
+          <input
+            id="admin-senha"
+            name="adminSenha"
+            type="password"
+            [(ngModel)]="credenciais.senha"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary full-width" [disabled]="carregandoLogin">
+          {{ carregandoLogin ? 'Entrando...' : 'Entrar no painel' }}
+        </button>
+
+        @if (erroLogin) {
+          <p class="feedback-error">{{ erroLogin }}</p>
+        }
+      </form>
+    </div>
+  } @else {
+    <div class="dashboard-card">
+      <div class="dashboard-topbar">
+        <div>
+          <span class="admin-badge">CenterPsy • Contatos</span>
+          <h1>Tentativas de Contato</h1>
+          <p>Total registrado: <strong>{{ contatosFiltrados.length }}</strong></p>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn-secondary" (click)="carregarContatos()" [disabled]="carregandoContatos">
+            {{ carregandoContatos ? 'Atualizando...' : 'Atualizar' }}
+          </button>
+          <button type="button" class="btn-outline" (click)="sair()">
+            Sair
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input
+          type="text"
+          class="search-input"
+          [(ngModel)]="filtroTexto"
+          placeholder="Buscar por nome, WhatsApp, e-mail ou mensagem..."
+        />
+      </div>
+
+      @if (erroContatos) {
+        <p class="feedback-error">{{ erroContatos }}</p>
+      }
+
+      @if (carregandoContatos && contatos.length === 0) {
+        <p class="empty-state">Carregando contatos...</p>
+      } @else if (contatosFiltrados.length === 0) {
+        <p class="empty-state">Nenhuma tentativa de contato encontrada.</p>
+      } @else {
+        <div class="contacts-grid">
+          @for (contato of contatosFiltrados; track contato.id) {
+            <article class="contact-card">
+              <div class="contact-card-header">
+                <div>
+                  <h3>{{ contato.nome }}</h3>
+                  <span class="contact-meta">
+                    {{ contato.whatsapp || contato.telefone || 'Sem telefone' }}
+                    @if (contato.email) {
+                      • {{ contato.email }}
+                    }
+                  </span>
+                </div>
+
+                @if (contato.dataCriacao) {
+                  <span class="contact-date">
+                    {{ contato.dataCriacao | date:'dd/MM/yyyy HH:mm' }}
+                  </span>
+                }
+              </div>
+
+              @if (contato.mensagem) {
+                <p class="contact-message">{{ contato.mensagem }}</p>
+              }
+
+              <div class="contact-card-footer">
+                @if (obterLinkWhatsapp(contato); as waUrl) {
+                  <a
+                    [href]="waUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-whatsapp"
+                  >
+                    Abrir WhatsApp
+                  </a>
+                } @else {
+                  <span class="no-phone">WhatsApp não informado</span>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  }
+</section>
