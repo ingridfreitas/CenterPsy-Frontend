@@ -52,14 +52,14 @@ export class CenterPsyService {
     }
 
     listarContatos(): Observable<ContatoItem[]> {
-        return this.http.get<ContatoItem[]>(`${this.apiUrl}/Contato`, {
+        return this.http.get<ContatoItem[]>(`${this.apiUrl}/contatos`, {
             headers: this.getAuthHeaders()
         });
     }
 
     marcarRespondido(id: number | string): Observable<ContatoItem> {
         return this.http.patch<ContatoItem>(
-            `${this.apiUrl}/Contato/${id}/respondido`,
+            `${this.apiUrl}/contatos/${id}/respondido`,
             { respondido: true },
             { headers: this.getAuthHeaders() }
         );
