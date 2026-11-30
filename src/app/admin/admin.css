@@ -1,30 +1,31 @@
 .admin-wrapper {
   min-height: 75vh;
+  height: 100dvh;
   padding: 3rem 1.25rem;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  background-color: var(--bg-page, #f8f6f2);
-  color: var(--text-primary, #1f2937);
+  background-color: var(--creme-suave);
+  color: var(--texto-principal);
 }
 
 .login-card,
 .dashboard-card {
   width: 100%;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-color, rgba(31, 41, 55, 0.1));
+  background: var(--branco);
+  border: 1px solid var(--texto-sub);
   border-radius: 16px;
   padding: 2rem;
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
 }
 
 .login-card {
-  max-width: 430px;
+  max-width: 40dvw;
   margin-top: 2rem;
 }
 
 .dashboard-card {
-  max-width: 980px;
+  max-width: 90dvh;
 }
 
 .admin-badge {
@@ -35,8 +36,8 @@
   text-transform: uppercase;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  background: var(--badge-bg, rgba(30, 58, 95, 0.1));
-  color: var(--primary-color, #1e3a5f);
+  background: var(--creme-base);
+  color: var(--texto-principal);
   margin-bottom: 0.6rem;
 }
 
@@ -44,14 +45,14 @@
 .dashboard-topbar h1 {
   margin: 0 0 0.35rem;
   font-size: 1.65rem;
-  color: var(--heading-color, #111827);
+  color: var(--texto-principal);
 }
 
 .admin-header p,
 .dashboard-topbar p {
   margin: 0;
-  font-size: 0.95rem;
-  color: var(--text-muted, #6b7280);
+  font-size: 0.9rem;
+  color: var(--texto-sub);
 }
 
 .admin-form {
@@ -70,7 +71,7 @@
 .field-group label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--text-primary, #1f2937);
+  color: var(--texto-principal);
 }
 
 .field-group input,
@@ -79,9 +80,9 @@
   box-sizing: border-box;
   padding: 0.72rem 0.9rem;
   border-radius: 10px;
-  border: 1px solid var(--input-border, #d1d5db);
-  background: var(--input-bg, #ffffff);
-  color: var(--text-primary, #1f2937);
+  border: 1px solid var(--tom-destaque);
+  background: var(--branco);
+  color: var(--texto-principal);
   font-size: 0.95rem;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -89,7 +90,7 @@
 
 .field-group input:focus,
 .search-input:focus {
-  border-color: var(--primary-color, #1e3a5f);
+  border-color: var(--texto-principal);
   box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
 }
 
@@ -183,8 +184,8 @@
 }
 
 .btn-primary {
-  background: var(--primary-color, #1e3a5f);
-  color: #ffffff;
+  background: var(--tom-escuro-fundo);
+  color: var(--branco);
 }
 
 .btn-secondary {
