@@ -10,7 +10,7 @@ import { CenterPsyService, ContatoItem } from '../services/clinica.service';
   templateUrl: './admin.html',
   styleUrl: './admin.css',
 })
-export class Admin implements OnInit{
+export class Admin implements OnInit {
   private readonly centerPsyService = inject(CenterPsyService);
   private readonly cdr = inject(ChangeDetectorRef);
 
@@ -28,11 +28,17 @@ export class Admin implements OnInit{
   contatos: ContatoItem[] = [];
   filtroTexto = '';
 
+  mostrarSenha = false;
+
   ngOnInit(): void {
     this.autenticado = this.centerPsyService.estaAutenticado();
     if (this.autenticado) {
       this.carregarContatos();
     }
+  }
+
+  alternarVisibilidadeSenha(): void {
+    this.mostrarSenha = !this.mostrarSenha;
   }
 
   fazerLogin(): void {
