@@ -151,6 +151,24 @@
   outline-offset: 3px;
 }
 
+.feedback{
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 10px;
+  text-align: center;
+  padding: 0.7rem;
+  border-radius: 8px;
+}
+
+.feedback-success{
+  color: #2e694f;
+  background-color: #e6f2ed;
+}
+
+.feedback-error{
+  color: #9e2e2e;
+  background-color: #f2e6e6;
+}
 
 /* =========================================================
    RESPONSIVIDADE
